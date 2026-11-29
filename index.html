@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX MAIN PAGE</title>
+
+  <!-- 共通CSS -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/utilities.css">
+  
+  <!-- 最後にページ専用CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+
+<body>
+
+  <!-- 左側固定メニュー -->
+  <aside class="sidebar">
+    <div class="logo">mindustry<span>.</span></div>
+    <p class="menu-title">MENU</p>
+
+<!--
+    <div class="button-container">
+      <button onclick="changePage('/ajino_mainpage/main/')">TOP</button>
+      <button onclick="changePage('/ajino_mainpage/score/')">戦績作成</button>
+      <button onclick="changePage('/ajino_mainpage/recruiting/')">えぺぼ</button>
+      <button onclick="changePage('/ajino_mainpage/division/')">チーム分け</button>
+      <button onclick="changePage('/ajino_mainpage/LegendPick/')">ランダムレジェンドピック</button>
+      <button onclick="changePage('/ajino_mainpage/WeaponPick/')">ランダム武器ピック</button>
+    </div>
+-->
+    <div class="sidebar-footer">
+      Mindustry PORTAL
+    </div>
+  </aside>
+<!--
+  <!-- 右側メイン画面 -->
+  <main class="main-content">
+    <div class="iframe-container">
+      <iframe
+        id="Flame"
+        src="./main/"
+        title="APEX Content">
+      </iframe>
+    </div>
+  </main>
+-->
+  
+<script>
+
+function changePage(page, button) {
+
+    // iframeの画面を切り替える
+    const iframe = document.getElementById('Flame');
+
+    if (!iframe) {
+        console.error('Flameが見つかりません');
+        return;
+    }
+
+    iframe.src = page;
+
+    // ボタンの選択状態を更新
+    document.querySelectorAll('.button-container button')
+        .forEach(btn => btn.classList.remove('active'));
+
+    button.classList.add('active');
+}
+</script>
+
+    
+</body>
+</html>
