@@ -1,69 +1,292 @@
-/* =========================
-   CSS Variables
-========================= */
 
+/* =========================================
+   MindustryTool - Main Layout
+   Responsive Complete Version
+========================================= */
 
-/* =================================
-   iframe Responsive Fix
-================================= */
+/* Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
 html,
 body {
     width: 100%;
-    min-height: 100%;
+    height: 100%;
     margin: 0;
-    overflow-x: hidden;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, "Noto Sans JP", sans-serif;
+    background: #ffffff;
+    color: #222222;
 }
 
-.main-content {
+/* =========================================
+   Main Layout
+========================================= */
+
+body {
+    display: flex;
     min-width: 0;
-    min-height: 100vh;
+    min-height: 0;
+}
+
+/* Sidebar */
+.sidebar {
+    flex: 0 0 240px;
+    width: 240px;
+    height: 100vh;
+    padding: 24px 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+    border-right: 1px solid #dddddd;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.logo span {
+    color: #e84141;
+}
+
+.menu-title {
+    color: #777777;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.button-container button {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #f1f3f5;
+    color: #222222;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.button-container button:hover,
+.button-container button.active {
+    background: #e84141;
+    color: #ffffff;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    color: #888888;
+    font-size: 12px;
+}
+
+/* =========================================
+   Main Content
+========================================= */
+
+.main-content {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 100vh;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
 }
 
 .iframe-container {
+    position: relative;
     width: 100%;
-    height: 100vh;
-    min-height: 0;
+    height: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
 }
 
 .iframe-container iframe {
     display: block;
+
     width: 100%;
     height: 100%;
-    min-height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
     border: none;
+    background: #ffffff;
 }
 
-/* Smartphone */
-@media screen and (max-width: 600px) {
+/* =========================================
+   Tablet
+========================================= */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
 
     .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
+        flex-basis: 190px;
+        width: 190px;
+        padding: 20px 12px;
     }
 
     .main-content {
+        flex: 1 1 0;
+        width: 0;
+    }
+}
+
+/* =========================================
+   Smartphone
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    html,
+    body {
         width: 100%;
-        height: calc(100dvh - 60px);
-        min-height: 500px;
-        margin: 0;
-        padding: 0;
+        height: 100%;
+        height: 100dvh;
+        min-width: 0;
+        overflow: hidden;
     }
 
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Mobile Menu */
+    .sidebar {
+        flex: 0 0 auto;
+
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        padding: 10px 14px;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+
+        border-right: none;
+        border-bottom: 1px solid #dddddd;
+        background: #ffffff;
+    }
+
+    .logo {
+        width: 100%;
+        margin: 0;
+        font-size: 20px;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .button-container {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .button-container button {
+        width: auto;
+        min-height: 40px;
+        padding: 8px 16px;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    /* Main Content */
+    .main-content {
+        flex: 1 1 0;
+
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+
+        height: auto;
+        margin: 0;
+        padding: 0;
+
+        overflow: hidden;
+    }
+
+    /* iframe Container */
     .iframe-container {
         width: 100%;
         height: 100%;
-        min-height: 500px;
+        min-width: 0;
+        min-height: 0;
+
+        margin: 0;
+        padding: 0;
+
+        overflow: hidden;
+    }
+
+    /* iframe */
+    .iframe-container iframe {
+        display: block;
+
+        width: 100% !important;
+        height: 100% !important;
+
+        min-width: 0 !important;
+        min-height: 0 !important;
+
+        border: none;
         margin: 0;
         padding: 0;
     }
+}
 
-    .iframe-container iframe {
-        width: 100%;
-        height: 100%;
-        min-height: 500px;
-        display: block;
+/* =========================================
+   Small Smartphone
+========================================= */
+
+@media screen and (max-width: 375px) {
+
+    .sidebar {
+        padding: 8px 10px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .button-container button {
+        font-size: 13px;
+        padding: 8px 12px;
     }
 }
