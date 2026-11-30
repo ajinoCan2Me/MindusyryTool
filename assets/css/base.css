@@ -1,22 +1,23 @@
+
 /* =========================
    CSS Variables
 ========================= */
 
 :root {
     /* Colors */
-    --color-bg: #10141d;
-    --color-surface: #1b2230;
-    --color-surface-hover: #303747;
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-hover: #f1f3f5;
 
     --color-primary: #e84141;
     --color-primary-hover: #ff5555;
 
     --color-secondary: #3988ff;
 
-    --color-text: #ffffff;
-    --color-text-muted: #9ba7ba;
+    --color-text: #222222;
+    --color-text-muted: #666666;
 
-    --color-border: #394355;
+    --color-border: #dddddd;
 
     /* Spacing */
     --space-xs: 4px;
@@ -48,12 +49,17 @@ html,
 body {
     margin: 0;
     padding: 0;
+    background-color: #ffffff;
 }
 
+/* =========================
+   Body
+========================= */
+
 body {
-   font-family: var(--font-base);
-   color: var(--color-text);
-   background-color: #000000;
+    font-family: var(--font-base);
+    color: var(--color-text);
+    background-color: #ffffff;
 }
 
 /* =========================
